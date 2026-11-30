@@ -15,6 +15,16 @@ Get the latest `Transcribe-<version>.dmg` from **[Releases](../../releases/lates
 
 Builds are signed with a Developer ID and notarized by Apple.
 
+Or install with [Homebrew](https://brew.sh):
+
+```bash
+brew tap bardsec/tap
+brew trust bardsec/tap
+brew install --cask bardsec-transcribe
+```
+
+`brew upgrade --cask bardsec-transcribe` installs new versions.
+
 ## Requirements
 
 - macOS 27 or later
