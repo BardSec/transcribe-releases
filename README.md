@@ -100,7 +100,14 @@ Audio interfaces with many inputs (a podcast or streaming interface, for example
 
 ## Speaker names
 
-Other people's voices are separated automatically (up to 4 voices by default) and labeled Speaker 1, Speaker 2 and so on. In Teams, Transcribe reads who is speaking from the Teams window (needs Accessibility) and puts real names on those voices. For other apps, type names in the Live Transcript window, or edit them in the saved file and use **Summarize Again**.
+Other people's voices are separated automatically (up to 4 voices by default) and labeled Speaker 1, Speaker 2 and so on. In Teams, Transcribe reads who is speaking from the Teams window (needs Accessibility) and puts real names on those voices. For other apps, type a name next to each voice under **Speakers** in the Live Transcript window.
+
+**Fixing a wrong name:** click the speaker's name on the line in the Live Transcript.
+
+- **This line** changes only that line.
+- **Voice N from this line on** renames the voice from that point. Use it when one voice was one person early in the meeting and someone else later; speaker separation sometimes reuses a voice like that in long meetings.
+
+Fixes made after the meeting update the saved file; then use **Last Meeting → Summarize Again** so the summary uses the right names. For an older meeting, edit the names in the Markdown file instead.
 
 ## Settings
 
@@ -115,6 +122,7 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 | `remindersListName` | `Meeting Action Items` | Reminders list for action items |
 | `remindersOnlyMine` | `true` | Send only your own action items to Reminders |
 | `openTranscriptOnStart` | `true` | Open Live Transcript when a meeting starts |
+| `removeMicEcho` | `true` | On speakers instead of headphones, your mic hears the other people too. This leaves out your lines that repeat what they said at the same moment |
 | `endDelaySeconds` | `20` | How long a meeting app must be quiet before the recording stops |
 | `diarizerModel` | `sortformer` | `lseend` handles up to 10 voices, for larger meetings |
 
@@ -123,6 +131,7 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 ## Troubleshooting
 
 - **Other people are missing from the transcript, or you get "Transcribe isn't hearing the meeting":** System Settings → Privacy & Security → Screen & System Audio Recording → *System Audio Recording Only* → turn on Transcribe. Without it, macOS gives the app silence instead of an error.
+- **Other people's words show up under your name:** you're probably on speakers, so your mic hears them. Check `removeMicEcho` is `true`, or use headphones for the cleanest transcript.
 - **Your own words are missing:** check the Microphone menu shows the mic you talk into. On an audio interface, use **Find My Voice Channel…**.
 - **No alert when someone says your name:**
   - System Settings → Notifications → Transcribe → turn on **Allow notifications** (the menu shows **Allow Notifications (mention alerts)…** when they're off).
@@ -137,7 +146,7 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 - Speaker names are automatic only in Teams; Zoom, Webex and Meet speakers are numbered until you name them.
 - Google Meet audio is captured from the whole browser, so sound from other tabs (a video, for example) is transcribed too. Pause other tabs during a Meet call.
 - Switching audio output mid-meeting (connecting AirPods, for example) can stop the capture. Stop and start again from the menu.
-- Very short replies ("Yes.") may be credited to the previous speaker.
+- Very short replies ("Yes.") may be credited to the previous speaker, and in long meetings one voice can switch to a different person. Click a line's name to fix either.
 - The default speaker separation tracks up to 4 voices; set `diarizerModel` to `lseend` for larger meetings.
 
 ## Updating and uninstalling
