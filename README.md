@@ -75,7 +75,7 @@ The **Live Transcript** window opens when a meeting starts (or from **Show Live 
 - **Attendees** from your Calendar event, and **From last time:** open items from the previous meeting with the same title
 - **★ Bookmark** (or ⌃⌥⌘B from any app) to star the current moment; bookmarks are listed in the summary
 
-If someone says your name, you get a notification (turn off under **Options → Alert When I'm Mentioned**).
+If someone says your name, you get a notification (turn off under **Options → Alert When I'm Mentioned**). For the banner to appear during a recording, turn on System Settings → Notifications → **When mirroring or sharing the display**; macOS counts a recording as sharing.
 
 ## After the meeting
 
@@ -124,6 +124,10 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 
 - **Other people are missing from the transcript, or you get "Transcribe isn't hearing the meeting":** System Settings → Privacy & Security → Screen & System Audio Recording → *System Audio Recording Only* → turn on Transcribe. Without it, macOS gives the app silence instead of an error.
 - **Your own words are missing:** check the Microphone menu shows the mic you talk into. On an audio interface, use **Find My Voice Channel…**.
+- **No alert when someone says your name:**
+  - System Settings → Notifications → Transcribe → turn on **Allow notifications** (the menu shows **Allow Notifications (mention alerts)…** when they're off).
+  - System Settings → Notifications → turn on **When mirroring or sharing the display**. macOS counts a running recording as sharing and otherwise hides banners, so alerts only appear in Notification Center.
+  - Check `myDisplayName` is set, and that a Focus mode isn't silencing alerts.
 - **Google Meet doesn't start automatically:** use Chrome or Edge, grant Accessibility (menu → **Grant Accessibility Access**), and keep the Meet tab open. In Safari, use **Transcribe All System Audio + Mic**.
 - **Live Transcript is hidden:** menu → **Show Live Transcript**.
 - **Something else:** `~/Library/Logs/Transcribe/transcribe.log` records when meetings start and stop and how much audio was heard. It never contains transcript text or names, so it's safe to share when reporting a problem.
