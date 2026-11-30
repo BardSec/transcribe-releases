@@ -89,6 +89,7 @@ From the **Last Meeting** menu:
 - **Summarize Again:** after you fix speaker names in the file, re-run the summary with the corrected names
 - **Add My Action Items to Reminders**, with due dates worked out from phrases like "next Wednesday"
 - **Draft Follow-up Email:** opens a recap in your mail app addressed to the other attendees (it isn't sent until you send it)
+- **Copy Notes** / **Copy Transcript:** copies the summary or the transcript, ready to paste into an email, a Teams chat or a document. Formatting carries over where the app supports it; elsewhere it pastes as clean text.
 
 **Other Transcript** does the same for any older file. **Ask Your Meetings…** answers questions across all your transcripts ("What did we decide about the budget?") with links to the passages it used.
 
