@@ -3,7 +3,7 @@
 A macOS menu-bar app that automatically transcribes your meetings **entirely on your Mac**. Nothing is sent to a server, and audio is never saved.
 
 - Starts and stops on its own with Microsoft Teams, Zoom, Webex and Google Meet (in Chrome or Edge)
-- Separates speakers, and names them where the meeting app shows who is talking
+- Separates speakers, and lists who is in a Teams call so you can name voices in one click
 - On-device meeting summaries with Apple Intelligence: decisions, action items, open questions
 - Saves each meeting as a Markdown file in `~/Documents/Transcripts`
 
@@ -53,7 +53,7 @@ With **Auto-start on Meetings** checked, Transcribe starts a few seconds after a
 
 | App | Notes |
 |---|---|
-| Microsoft Teams | Best supported: speaker names come from Teams. |
+| Microsoft Teams | Best supported: the people in the call are listed, so naming a voice is one click. |
 | Zoom | The title comes from your Calendar event, since Zoom's window doesn't name the meeting. |
 | Webex | Webex app or the older Cisco Webex Meetings app. Title from Calendar. |
 | Google Meet | Chrome or Edge only, while a "Meet – …" tab is open. Needs Accessibility. Title from Calendar. |
@@ -101,7 +101,7 @@ Audio interfaces with many inputs (a podcast or streaming interface, for example
 
 ## Speaker names
 
-Other people's voices are separated automatically (up to 4 voices by default) and labeled Speaker 1, Speaker 2 and so on. In Teams, Transcribe reads who is speaking from the Teams window (needs Accessibility) and puts real names on those voices. For other apps, type a name next to each voice under **Speakers** in the Live Transcript window.
+Other people's voices are separated automatically (up to 4 voices by default) and labeled Speaker 1, Speaker 2 and so on. Teams doesn't tell other apps who is talking, so voices can't be named automatically. It does show who is in the call: with Accessibility allowed, the Live Transcript window lists them under **In the call**, and they're the first choices when you fix a name. For any app, you can also type a name next to each voice under **Speakers** in the Live Transcript window.
 
 **Fixing a wrong name:** click the speaker's name on the line in the Live Transcript.
 
@@ -144,8 +144,9 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 
 ## Known limitations
 
-- Speaker names are automatic only in Teams; Zoom, Webex and Meet speakers are numbered until you name them.
+- Speakers are numbered until you name them. In Teams the people in the call are offered as names; in Zoom, Webex and Meet you type them.
 - Google Meet audio is captured from the whole browser, so sound from other tabs (a video, for example) is transcribed too. Pause other tabs during a Meet call.
+- AirPods and other Bluetooth headsets: update to 0.6.3 or later. Earlier versions garbled the other people's words when a Bluetooth headset was in use.
 - Switching audio output mid-meeting (connecting AirPods, for example) can stop the capture. Stop and start again from the menu.
 - Very short replies ("Yes.") may be credited to the previous speaker, and in long meetings one voice can switch to a different person. Click a line's name to fix either.
 - The default speaker separation tracks up to 4 voices; set `diarizerModel` to `lseend` for larger meetings.
