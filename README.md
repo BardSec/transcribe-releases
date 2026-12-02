@@ -123,6 +123,7 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 | `remindersListName` | `Meeting Action Items` | Reminders list for action items |
 | `remindersOnlyMine` | `true` | Send only your own action items to Reminders |
 | `openTranscriptOnStart` | `true` | Open Live Transcript when a meeting starts |
+| `checkForUpdates` | `true` | Look for a new version when Transcribe opens and once a day. It only adds a menu item, never interrupts |
 | `removeMicEcho` | `true` | On speakers instead of headphones, your mic hears the other people too. This leaves out your lines that repeat what they said at the same moment |
 | `endDelaySeconds` | `20` | How long a meeting app must be quiet before the recording stops |
 | `diarizerModel` | `sortformer` | `lseend` handles up to 10 voices, for larger meetings |
@@ -153,12 +154,12 @@ Most settings are in the menu. For the rest, use **Settings & Debug → Edit Set
 
 ## Updating and uninstalling
 
-- **Update:** download the new DMG and replace the app in Applications, or run `brew upgrade --cask bardsec-transcribe`. Settings, permissions and transcripts are kept. **About Transcribe** shows what's new.
+- **Update:** choose **Check for Updates…** in the menu. When a new version is out, **Update to Transcribe X…** also appears on its own; it shows what's new, then installs the update and reopens Transcribe (not during a meeting). Settings, permissions and transcripts are kept. Version 0.6.3 and earlier don't have this: update those once by downloading the new DMG or with `brew upgrade --cask bardsec-transcribe`.
 - **Uninstall:** quit Transcribe and delete it from Applications (or `brew uninstall --cask bardsec-transcribe`). To also remove settings and logs, delete `~/Library/Application Support/Transcribe` and `~/Library/Logs/Transcribe` (or use `brew uninstall --zap --cask bardsec-transcribe`). Your transcripts in `~/Documents/Transcripts` are never removed.
 
 ## Privacy and records
 
-Speech recognition, speaker separation, summaries and Ask Your Meetings all run on your Mac; Apple Intelligence's on-device model is used, not Private Cloud Compute. The only downloads are the speech and speaker-separation models on first launch. Audio exists only in memory while it's processed; only text is written to disk.
+Speech recognition, speaker separation, summaries and Ask Your Meetings all run on your Mac; Apple Intelligence's on-device model is used, not Private Cloud Compute. The only network use is downloading the speech and speaker-separation models on first launch, and checking GitHub for new versions (turn off with `checkForUpdates`; nothing about you or your meetings is sent). An update is installed only if it's signed by the same developer and passes Gatekeeper. Audio exists only in memory while it's processed; only text is written to disk.
 
 A transcript is as sensitive as the conversation it records. Depending on your organization, transcripts may be public records, may fall under a legal hold, or may contain regulated information. Check your organization's policies, store transcripts where that information is allowed, and let participants know you're transcribing: meeting apps show them no banner for this tool.
 
